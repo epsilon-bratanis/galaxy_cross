@@ -31,6 +31,12 @@ def main():
     entries = []
     for dirpath, _dirnames, filenames in os.walk(VIDEOS_DIR):
         for name in filenames:
+            # NAMEWAY clips are per customer (their pharmacy's name): never in the update
+            if "NAMEWAY" in name.upper().replace(" ", "").replace("_", ""):
+                continue
+            # videoPaths*.txt are the app's own scratch lists for the brands video, not content
+            if name.lower().startswith("videopaths"):
+                continue
             full = os.path.join(dirpath, name)
             rel = os.path.relpath(full, VIDEOS_DIR).replace(os.sep, "/")
             entries.append((rel, sha256_of(full)))
